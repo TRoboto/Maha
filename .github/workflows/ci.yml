@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Setup Python ${{ matrix.python }}
         uses: actions/setup-python@v5
@@ -41,7 +41,7 @@ jobs:
       - name: Run tests
         run: poetry run pytest --cov=maha tests/ --cov-report=xml
 
-      - uses: codecov/codecov-action@v1
+      - uses: codecov/codecov-action@v4
         with:
           fail_ci_if_error: true
           verbose: true
